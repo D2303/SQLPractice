@@ -35,7 +35,45 @@ from Employee e1
 where e1.id in (select e2.managerId  from Employee e2 group by e2.managerId having count(e2.managerId )>=5 )
 
 --1934. Confirmation Rate (M) 
---(attempt again)
 select s.user_id, 
 round(avg(case when c.action="confirmed" then 1.00 else 0 end),2) as confirmation_rate 
 from Signups s left join Confirmations c on s.user_id =c.user_id group by s.user_id
+
+--07May2026
+--620. Not Boring Movies(E)
+select id, movie, description , rating from Cinema where mod(id,2)=1 and description  <>'boring' order by rating desc;
+
+--1251. Average Selling Price(E)
+--(re-attempt)
+SELECT p.product_id,
+       IFNULL(ROUND(SUM(p.price * u.units) / SUM(u.units), 2), 0) AS average_price
+FROM Prices p
+LEFT JOIN UnitsSold u
+  ON p.product_id = u.product_id
+ AND u.purchase_date BETWEEN p.start_date AND p.end_date
+GROUP BY p.product_id;
+
+--1075. Project Employees I(E)
+select p.project_id, round(avg(e.experience_years),2) as average_years  from Project p join Employee e
+on p.employee_id = e.employee_id group by p.project_id;
+
+--1633. Percentage of Users Attended a Contest (E)
+
+select 
+contest_id, 
+round(count(distinct user_id) * 100 /(select count(user_id) from Users) ,2) as percentage
+from  Register
+group by contest_id
+order by percentage desc,contest_id
+
+--1211. Queries Quality and Percentage (E)
+--(re-attempt)
+SELECT query_name, 
+    ROUND(AVG(rating/position),2) AS quality,
+    ROUND((SUM(CASE WHEN rating<3 THEN 1 ELSE 0 END) / count(*)) * 100,2) AS poor_query_percentage
+FROM queries
+GROUP BY query_name
+
+
+
+
